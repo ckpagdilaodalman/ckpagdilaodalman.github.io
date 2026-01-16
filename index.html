@@ -1,728 +1,1564 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sports Safety & Etiquette - Linggo ng Kabataan</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
-        
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #1a202c;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            margin: 0;
-            overflow: hidden;
-        }
-
-        #video-container {
-            width: 90vw;
-            max-width: 1000px;
-            aspect-ratio: 16/9;
-            background-color: black;
-            position: relative;
-            overflow: hidden;
-            border-radius: 12px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            border: 4px solid #4a5568;
-        }
-
-        .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start; /* Changed from center to allow custom spacing */
-            padding-top: 8%; /* Push content down slightly but keep space at bottom */
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-            pointer-events: none;
-            background-size: 200% 200%;
-            animation: gradientMove 15s ease infinite;
-            padding-left: 4rem;
-            padding-right: 4rem;
-            text-align: center;
-            z-index: 10;
-            overflow: hidden;
-        }
-
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .slide.active {
-            opacity: 1;
-            z-index: 20;
-        }
-
-        .slide-content {
-            transform: scale(0.95);
-            opacity: 0;
-            transition: transform 10s ease-out, opacity 1s ease-out;
-            max-width: 800px;
-        }
-
-        .slide.active .slide-content {
-            transform: scale(1.05);
-            opacity: 1;
-        }
-
-        .icon-large {
-            font-size: 5rem;
-            margin-bottom: 0.5rem;
-            display: block;
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(-5%); }
-            50% { transform: translateY(5%); }
-        }
-
-        .caption-box {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: rgba(0, 0, 0, 0.85);
-            padding: 15px 20px;
-            border-radius: 8px;
-            width: 85%;
-            text-align: center;
-            font-size: 1.1rem;
-            line-height: 1.4;
-            color: #fbbf24;
-            min-height: 5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 50;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-            border: 1px solid rgba(251, 191, 36, 0.3);
-        }
-
-        #controls {
-            margin-top: 20px;
-            display: flex;
-            gap: 10px;
-        }
-
-        .btn {
-            background-color: #3b82f6;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: background-color 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn:hover {
-            background-color: #2563eb;
-        }
-        
-        .btn:disabled {
-            background-color: #9ca3af;
-            cursor: not-allowed;
-        }
-
-        .btn-red {
-            background-color: #ef4444;
-        }
-        .btn-red:hover {
-            background-color: #dc2626;
-        }
-
-        #progress-bar-container {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 6px;
-            background-color: rgba(255,255,255,0.2);
-            z-index: 60;
-        }
-
-        #progress-bar {
-            height: 100%;
-            width: 0%;
-            background-color: #fbbf24;
-            transition: width 0.1s linear;
-        }
-
-        /* Specific Slide Styles */
-        .bg-intro { background-image: linear-gradient(135deg, #111827 0%, #374151 100%); }
-        .bg-section { background-image: linear-gradient(135deg, #065f46 0%, #059669 100%); }
-        .bg-tip { background-image: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
-        .bg-warning { background-image: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
-        .bg-info { background-image: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%); }
-        .bg-outro { background-image: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%); }
-
-        .title-text {
-            font-size: 2.5rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 0.5rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        .subtitle-text {
-            font-size: 1.2rem;
-            font-weight: 400;
-            opacity: 0.9;
-        }
-
-        .credit-text {
-            margin-top: 2rem;
-            font-size: 0.9rem;
-            opacity: 0.7;
-            font-style: italic;
-        }
-
-        .point-list {
-            text-align: left;
-            font-size: 1.3rem;
-            list-style-type: none;
-            padding: 0;
-        }
-        .point-list li {
-            margin: 8px 0;
-            display: flex;
-            align-items: center;
-        }
-        .point-list li::before {
-            content: '✅';
-            margin-right: 15px;
-            font-size: 1rem;
-        }
-
-        /* Overlay for "Click to Start" */
-        #start-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.8);
-            z-index: 100;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-        
-        .play-icon {
-            width: 80px;
-            height: 80px;
-            background-color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-            transition: transform 0.2s;
-        }
-        
-        .play-icon::after {
-            content: '';
-            width: 0; 
-            height: 0; 
-            border-top: 15px solid transparent;
-            border-bottom: 15px solid transparent;
-            border-left: 25px solid black;
-            margin-left: 5px;
-        }
-
-        #start-overlay:hover .play-icon {
-            transform: scale(1.1);
-        }
-
-        /* Animating elements */
-        .fade-in { animation: fadeIn 1s forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        
-    </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Linggo ng Kabataan | Sports Safety & Etiquette Interactive Video</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    /* Small UI polish that Tailwind doesn't cover well */
+    input[type="range"]{ -webkit-appearance:none; appearance:none; height:10px; border-radius:999px; background:rgba(148,163,184,.25); outline:none; }
+    input[type="range"]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:18px; height:18px; border-radius:999px; background:#fff; border:2px solid rgba(56,189,248,.9); box-shadow:0 4px 16px rgba(0,0,0,.35); }
+    input[type="range"]::-moz-range-thumb{ width:18px; height:18px; border-radius:999px; background:#fff; border:2px solid rgba(56,189,248,.9); box-shadow:0 4px 16px rgba(0,0,0,.35); }
+    .glass{ background:linear-gradient(180deg, rgba(2,6,23,.6), rgba(2,6,23,.86)); backdrop-filter: blur(10px); }
+    .mono{ font-variant-numeric: tabular-nums; }
+  </style>
 </head>
-<body>
+<body class="min-h-screen bg-slate-950 text-slate-100 selection:bg-sky-500/30 selection:text-white">
+  <div class="relative">
+    <div class="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-sky-500/15 via-indigo-500/10 to-transparent pointer-events-none"></div>
 
-    <header class="mb-4 text-center">
-        <h1 class="text-2xl font-bold text-blue-300">Linggo ng Kabataan 2026</h1>
-        <p class="text-sm text-gray-400">Sports Committee Presentation</p>
+    <header class="max-w-6xl mx-auto px-4 pt-8 pb-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-sky-200/90 text-sm tracking-wide">SK Sports Committee • Linggo ng Kabataan</p>
+          <h1 class="text-2xl sm:text-3xl font-semibold leading-tight">Interactive Safety & Sports Etiquette Video (With Sound)</h1>
+          <p class="text-slate-300 mt-2 max-w-2xl">A coded, animated 16:9 video experience that teaches <span class="text-slate-100 font-medium">safe participation</span>, <span class="text-slate-100 font-medium">discipline</span>, <span class="text-slate-100 font-medium">respect</span>, and <span class="text-slate-100 font-medium">sportsmanship</span> <span class="text-slate-400">— before, during, and after games.</span></p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 items-center justify-start sm:justify-end">
+          <div class="rounded-xl border border-slate-800/80 bg-slate-900/40 px-3 py-2">
+            <label class="text-xs text-slate-300">Sport focus</label>
+            <select id="sportSelect" class="mt-1 w-44 bg-slate-950/60 border border-slate-800 rounded-lg px-2 py-2 text-sm">
+              <option value="general">General (multi-sport)</option>
+              <option value="basketball">Basketball</option>
+              <option value="volleyball">Volleyball</option>
+              <option value="badminton">Badminton</option>
+            </select>
+          </div>
+          <div class="rounded-xl border border-slate-800/80 bg-slate-900/40 px-3 py-2">
+            <div class="text-xs text-slate-300">Submission details</div>
+            <div class="mt-1 text-sm text-slate-100"><span class="text-slate-400">Deadline:</span> Jan 16, 2026</div>
+            <div class="text-xs text-slate-400">Mode: Send via Messenger</div>
+          </div>
+        </div>
+      </div>
     </header>
 
-    <div id="video-container">
-        <!-- Start Overlay -->
-        <div id="start-overlay">
-            <div class="play-icon"></div>
-            <h2 class="text-2xl font-bold">Click to Start Video</h2>
-            <p class="mt-2 text-gray-300">Sound on 🔊 | Duration: ~4 mins</p>
-        </div>
+    <main class="max-w-6xl mx-auto px-4 pb-10">
+      <div class="grid lg:grid-cols-[1fr_360px] gap-6 items-start">
+        <!-- Player -->
+        <section class="space-y-3">
+          <div class="relative rounded-2xl overflow-hidden border border-slate-800/80 bg-black shadow-[0_30px_100px_-35px_rgba(0,0,0,.85)]">
+            <div class="relative aspect-video">
+              <canvas id="stage" class="absolute inset-0 w-full h-full"></canvas>
 
-        <!-- Captions -->
-        <div class="caption-box" id="caption-text"></div>
-        
-        <!-- Progress Bar -->
-        <div id="progress-bar-container">
-            <div id="progress-bar"></div>
-        </div>
+              <!-- Start overlay (required for sound unlock) -->
+              <div id="startOverlay" class="absolute inset-0 flex items-center justify-center">
+                <div class="glass border border-slate-700/60 rounded-2xl p-6 w-[min(560px,92%)]">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                      <div class="text-sm text-slate-300">This interactive video uses real-time animation.</div>
+                      <div class="text-xl font-semibold mt-1">Click to start with sound</div>
+                      <div class="text-sm text-slate-400 mt-2">Browser policy requires a user click to enable audio (music, sound effects, and optional narration).</div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                      <button id="btnStart" class="px-4 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold">Start Video (Sound On)</button>
+                      <button id="btnStartMuted" class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-slate-100">Start Muted</button>
+                    </div>
+                  </div>
+                  <div class="mt-4 grid sm:grid-cols-3 gap-3 text-xs text-slate-300">
+                    <div class="rounded-xl border border-slate-700/50 bg-slate-950/40 p-3">
+                      <div class="font-semibold text-slate-100">Length</div>
+                      <div class="mt-1">~3–4 minutes (interactive)</div>
+                    </div>
+                    <div class="rounded-xl border border-slate-700/50 bg-slate-950/40 p-3">
+                      <div class="font-semibold text-slate-100">Format</div>
+                      <div class="mt-1">16:9 landscape canvas</div>
+                    </div>
+                    <div class="rounded-xl border border-slate-700/50 bg-slate-950/40 p-3">
+                      <div class="font-semibold text-slate-100">Tip</div>
+                      <div class="mt-1">Turn on captions if needed</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-        <!-- Slides -->
-        
-        <!-- SLIDE 0: Intro -->
-        <div class="slide bg-intro active" id="slide-0">
-            <div class="slide-content">
-                <div class="icon-large">🏆</div>
-                <h1 class="title-text text-yellow-400">Safety & Etiquette<br>in Sports</h1>
-                <p class="subtitle-text">Linggo ng Kabataan Celebration</p>
-                <p class="credit-text">By: Clark Kent P. Dalman - 11 Johnston</p>
+              <!-- Quiz overlay -->
+              <div id="quizOverlay" class="absolute inset-0 hidden items-center justify-center">
+                <div class="glass border border-slate-700/60 rounded-2xl p-6 w-[min(720px,92%)]">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="text-xs uppercase tracking-wider text-sky-200/90">Interactive Checkpoint</div>
+                      <div class="text-xl font-semibold mt-1">What should you do first if someone gets injured?</div>
+                      <div class="text-sm text-slate-400 mt-2">Choose the best answer to continue the video.</div>
+                    </div>
+                    <div class="text-xs text-slate-400 mono" id="quizTime"></div>
+                  </div>
+
+                  <div class="grid sm:grid-cols-2 gap-3 mt-5">
+                    <button data-answer="a" class="quizBtn text-left p-4 rounded-xl border border-slate-700/70 bg-slate-950/40 hover:bg-slate-900/60">
+                      <div class="font-semibold">A.</div>
+                      <div class="text-slate-300 mt-1">Keep playing so the game doesn’t stop.</div>
+                    </button>
+                    <button data-answer="b" class="quizBtn text-left p-4 rounded-xl border border-slate-700/70 bg-slate-950/40 hover:bg-slate-900/60">
+                      <div class="font-semibold">B.</div>
+                      <div class="text-slate-300 mt-1">Stop play, call an adult/medic, and give space for first aid.</div>
+                    </button>
+                    <button data-answer="c" class="quizBtn text-left p-4 rounded-xl border border-slate-700/70 bg-slate-950/40 hover:bg-slate-900/60">
+                      <div class="font-semibold">C.</div>
+                      <div class="text-slate-300 mt-1">Argue whose fault it is before helping.</div>
+                    </button>
+                    <button data-answer="d" class="quizBtn text-left p-4 rounded-xl border border-slate-700/70 bg-slate-950/40 hover:bg-slate-900/60">
+                      <div class="font-semibold">D.</div>
+                      <div class="text-slate-300 mt-1">Give the injured player random medicine immediately.</div>
+                    </button>
+                  </div>
+
+                  <div id="quizFeedback" class="mt-4 text-sm"></div>
+                  <div class="mt-5 flex flex-wrap gap-2 justify-end">
+                    <button id="btnQuizResume" class="hidden px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold">Continue</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- End overlay -->
+              <div id="endOverlay" class="absolute inset-0 hidden items-center justify-center">
+                <div class="glass border border-slate-700/60 rounded-2xl p-6 w-[min(700px,92%)]">
+                  <div class="text-xs uppercase tracking-wider text-sky-200/90">Video complete</div>
+                  <div class="text-2xl font-semibold mt-1">Play safe. Play fair. Represent the barangay with pride.</div>
+                  <div class="text-sm text-slate-300 mt-3">You can replay, jump to chapters, or change the sport focus.</div>
+                  <div class="mt-5 flex flex-wrap gap-2 justify-end">
+                    <button id="btnReplay" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold">Replay</button>
+                    <button id="btnCloseEnd" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70">Close</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- HUD -->
+              <div class="absolute inset-x-0 bottom-0">
+                <div class="glass px-3 sm:px-4 py-3 border-t border-slate-800/70">
+                  <div class="flex flex-col gap-2">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                          <div id="sceneChip" class="text-xs px-2 py-1 rounded-full border border-slate-700/60 bg-slate-950/30 text-slate-200">—</div>
+                          <div id="sportChip" class="text-xs px-2 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-200">General</div>
+                        </div>
+                        <div id="caption" class="mt-2 text-sm sm:text-base text-slate-100 leading-snug line-clamp-2">Click Start to begin.</div>
+                      </div>
+                      <div class="text-right shrink-0">
+                        <div class="text-xs text-slate-400">Time</div>
+                        <div class="mono text-sm text-slate-100"><span id="timeNow">0:00</span> / <span id="timeTotal">0:00</span></div>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                      <button id="btnPlay" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium">Play</button>
+                      <button id="btnSound" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium">Sound: Off</button>
+                      <button id="btnNarration" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium">Narration: On</button>
+                      <button id="btnCaptions" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-sm font-medium">Captions: On</button>
+
+                      <div class="ml-auto flex items-center gap-2">
+                        <span class="text-xs text-slate-400">Speed</span>
+                        <select id="speedSelect" class="bg-slate-950/60 border border-slate-800 rounded-lg px-2 py-2 text-sm">
+                          <option value="0.75">0.75×</option>
+                          <option value="1" selected>1×</option>
+                          <option value="1.25">1.25×</option>
+                        </select>
+                        <span class="text-xs text-slate-400">Vol</span>
+                        <input id="vol" type="range" min="0" max="1" step="0.01" value="0.75" class="w-28" />
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                      <input id="seek" type="range" min="0" max="1" step="0.001" value="0" class="w-full" aria-label="Seek" />
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-        </div>
+          </div>
 
-        <!-- SLIDE 1: Context -->
-        <div class="slide bg-section" id="slide-1">
-            <div class="slide-content">
-                <div class="icon-large">📢</div>
-                <h2 class="title-text">Why are we here?</h2>
-                <p class="subtitle-text">To promote safe participation, discipline, respect, and sportsmanship.</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-slate-800/80 bg-slate-900/30 p-4">
+              <div class="font-semibold">Chapters</div>
+              <div class="text-sm text-slate-400 mt-1">Click to jump (interactive video timeline).</div>
+              <div id="chapters" class="mt-3 grid gap-2"></div>
             </div>
-        </div>
-
-        <!-- SLIDE 2: Mental Prep [NEW] -->
-        <div class="slide bg-info" id="slide-2">
-            <div class="slide-content">
-                <div class="icon-large">🧠</div>
-                <h2 class="title-text">Mental Preparation</h2>
-                <ul class="point-list">
-                    <li>Clear your mind</li>
-                    <li>Focus on the game</li>
-                    <li>Visualize success</li>
-                </ul>
+            <div class="rounded-2xl border border-slate-800/80 bg-slate-900/30 p-4">
+              <div class="font-semibold">Safety + Sportsmanship Checklist</div>
+              <ul class="mt-2 text-sm text-slate-300 list-disc pl-5 space-y-1">
+                <li>Warm up, hydrate, and wear proper gear.</li>
+                <li>Follow rules, respect officials, and avoid rough play.</li>
+                <li>Communicate, give space, and stop when someone is injured.</li>
+                <li>Shake hands, cool down, clean up, and report injuries.</li>
+              </ul>
+              <div class="mt-3 text-xs text-slate-400">Tip: This video includes sound effects and background music. Use “Start Video (Sound On)” to unlock audio.</div>
             </div>
-        </div>
+          </div>
+        </section>
 
-        <!-- SLIDE 3: Before the Game Title -->
-        <div class="slide bg-tip" id="slide-3">
-            <div class="slide-content">
-                <div class="icon-large">⏱️</div>
-                <h2 class="title-text">Before the Game</h2>
-                <p class="subtitle-text">Preparation is key to safety.</p>
+        <!-- Side panel -->
+        <aside class="space-y-3">
+          <div class="rounded-2xl border border-slate-800/80 bg-slate-900/30 p-4">
+            <div class="font-semibold">What this video covers</div>
+            <div class="mt-2 text-sm text-slate-300 space-y-2">
+              <p><span class="text-slate-100 font-medium">Before:</span> warm-up, hydration, equipment check, safe playing area, knowing limits.</p>
+              <p><span class="text-slate-100 font-medium">During:</span> fair play, respect, safe contact, stop for injuries, discipline in wins/losses.</p>
+              <p><span class="text-slate-100 font-medium">After:</span> cool down, recovery, cleanup, shake hands, appreciation, responsible posting.</p>
             </div>
-        </div>
+          </div>
 
-        <!-- SLIDE 4: Before the Game - Warmup -->
-        <div class="slide bg-tip" id="slide-4">
-            <div class="slide-content">
-                <div class="icon-large">🤸</div>
-                <h2 class="title-text">Warm Up Correctly</h2>
-                <ul class="point-list">
-                    <li>Stretch (Legs, Arms, Back)</li>
-                    <li>Jog lightly</li>
-                    <li>Prevent sprains & cramps</li>
-                </ul>
+          <div class="rounded-2xl border border-slate-800/80 bg-slate-900/30 p-4">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="font-semibold">Narration voice</div>
+                <div class="text-sm text-slate-400">Uses your browser’s Speech Synthesis.</div>
+              </div>
+              <button id="btnRefreshVoices" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-sm">Refresh</button>
             </div>
-        </div>
-
-        <!-- SLIDE 5: Before the Game - Gear -->
-        <div class="slide bg-tip" id="slide-5">
-            <div class="slide-content">
-                <div class="icon-large">👟</div>
-                <h2 class="title-text">Check Your Gear</h2>
-                <ul class="point-list">
-                    <li>Proper non-slip shoes</li>
-                    <li>Knee pads / supports</li>
-                    <li>Remove ALL jewelry</li>
-                </ul>
+            <select id="voiceSelect" class="mt-3 w-full bg-slate-950/60 border border-slate-800 rounded-lg px-2 py-2 text-sm"></select>
+            <div class="mt-3 flex gap-2">
+              <button id="btnTestVoice" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-sm">Test Narration</button>
+              <button id="btnTestSfx" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 text-sm">Test SFX</button>
             </div>
-        </div>
+            <div class="mt-2 text-xs text-slate-400">If narration is unavailable, captions will still display the full message.</div>
+          </div>
 
-        <!-- SLIDE 6: Hydration [NEW] -->
-        <div class="slide bg-info" id="slide-6">
-            <div class="slide-content">
-                <div class="icon-large">💧</div>
-                <h2 class="title-text">Hydration & Fuel</h2>
-                <ul class="point-list">
-                    <li>Drink water before playing</li>
-                    <li>Eat a light meal</li>
-                    <li>Avoid sugary drinks</li>
-                </ul>
-            </div>
-        </div>
+          <div class="rounded-2xl border border-slate-800/80 bg-slate-900/30 p-4">
+            <div class="font-semibold">Credits</div>
+            <div class="mt-2 text-sm text-slate-200">Clark Kent P. Dalman — 11 Johnston</div>
+            <div class="mt-2 text-xs text-slate-400">Made for Linggo ng Kabataan (Sports Committee). All visuals and audio are generated in code (Canvas + Web Audio + Speech Synthesis).</div>
+          </div>
+        </aside>
+      </div>
 
-        <!-- SLIDE 7: During the Game Title -->
-        <div class="slide bg-warning" id="slide-7">
-            <div class="slide-content">
-                <div class="icon-large">🏀</div>
-                <h2 class="title-text">During the Game</h2>
-                <p class="subtitle-text">Play hard, play fair.</p>
-            </div>
-        </div>
+      <footer class="mt-10 pb-8 text-center text-xs text-slate-500">
+        <div>Interactive coded video website • Linggo ng Kabataan • Sports Safety & Etiquette</div>
+        <div class="mt-1">Credit: <span class="text-slate-300">Clark Kent P. Dalman - 11 Johnston</span></div>
+      </footer>
+    </main>
+  </div>
 
-        <!-- SLIDE 8: During the Game - Fair Play -->
-        <div class="slide bg-warning" id="slide-8">
-            <div class="slide-content">
-                <div class="icon-large">🤝</div>
-                <h2 class="title-text">Sportsmanship</h2>
-                <ul class="point-list">
-                    <li>Follow all rules</li>
-                    <li>Respect referee calls</li>
-                    <li>No trash talking</li>
-                </ul>
-            </div>
-        </div>
+  <script>
+    // -------------------------------
+    // Utilities
+    // -------------------------------
+    const $ = (id) => document.getElementById(id);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smoothstep = (t) => t * t * (3 - 2 * t);
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-        <!-- SLIDE 9: During the Game - Safety -->
-        <div class="slide bg-warning" id="slide-9">
-            <div class="slide-content">
-                <div class="icon-large">⚠️</div>
-                <h2 class="title-text">Stay Safe</h2>
-                <ul class="point-list">
-                    <li>Avoid dangerous fouls</li>
-                    <li>Watch walls & benches</li>
-                    <li>Keep hydrating</li>
-                </ul>
-            </div>
-        </div>
+    function formatTime(s){
+      s = Math.max(0, Math.floor(s));
+      const m = Math.floor(s/60);
+      const r = (s%60).toString().padStart(2,'0');
+      return `${m}:${r}`;
+    }
 
-        <!-- SLIDE 10: Conflict Resolution [NEW] -->
-        <div class="slide bg-warning" id="slide-10">
-            <div class="slide-content">
-                <div class="icon-large">🕊️</div>
-                <h2 class="title-text">Conflict Resolution</h2>
-                <ul class="point-list">
-                    <li>Control your temper</li>
-                    <li>Do not retaliate</li>
-                    <li>Let officials handle fights</li>
-                </ul>
-            </div>
-        </div>
+    // -------------------------------
+    // Video content (timeline)
+    // -------------------------------
+    // Target length: 2–5 minutes. We'll use ~210 seconds (~3:30).
+    const VIDEO_DURATION = 210;
+    $("timeTotal").textContent = formatTime(VIDEO_DURATION);
 
-        <!-- SLIDE 11: Emergency Protocol [NEW] -->
-        <div class="slide bg-warning" id="slide-11">
-            <div class="slide-content">
-                <div class="icon-large">🚑</div>
-                <h2 class="title-text">In Case of Injury</h2>
-                <ul class="point-list">
-                    <li>Stop the game immediately</li>
-                    <li>Do not crowd the injured</li>
-                    <li>Call the Medic/Health Worker</li>
-                </ul>
-            </div>
-        </div>
+    const CHAPTERS = [
+      { t: 0, label: "Intro: Play Safe, Play Fair" },
+      { t: 12, label: "Before the Game: Safety Prep" },
+      { t: 78, label: "During the Game: Etiquette + Discipline" },
+      { t: 145, label: "Checkpoint Quiz" },
+      { t: 155, label: "After the Game: Cool Down + Respect" },
+      { t: 195, label: "Closing + Credits" },
+    ];
 
-        <!-- SLIDE 12: After the Game Title -->
-        <div class="slide bg-section" id="slide-12">
-            <div class="slide-content">
-                <div class="icon-large">🏁</div>
-                <h2 class="title-text">After the Game</h2>
-                <p class="subtitle-text">Winning isn't everything.</p>
-            </div>
-        </div>
+    const NARRATION = [
+      { t: 0, text: "Welcome, athletes and supporters of the Linggo ng Kabataan. This short video covers safety precautions and proper sports etiquette before, during, and after games." },
+      { t: 8, text: "Remember: skills win games, but discipline and respect build community." },
 
-        <!-- SLIDE 13: After the Game - Respect -->
-        <div class="slide bg-section" id="slide-13">
-            <div class="slide-content">
-                <div class="icon-large">👋</div>
-                <h2 class="title-text">Show Respect</h2>
-                <ul class="point-list">
-                    <li>Shake hands (Win or Lose)</li>
-                    <li>Be humble in victory</li>
-                    <li>Be graceful in defeat</li>
-                </ul>
-            </div>
-        </div>
+      { t: 12, text: "Before the game: start with a full warm up. Stretch, do light jogging, and activate your muscles." },
+      { t: 22, text: "Hydrate early. Drink water before you feel thirsty, especially under the sun." },
+      { t: 31, text: "Wear the right gear: proper shoes, comfortable clothing, and any protective equipment needed." },
+      { t: 41, text: "Check the playing area. Remove hazards like stones, slippery spots, or broken equipment." },
+      { t: 52, text: "Know your limits. If you feel sick, dizzy, or injured, inform your coach or an adult. Safety comes first." },
+      { t: 64, text: "Respect the officials and the schedule. Arrive on time, and listen to the rules and reminders." },
 
-        <!-- SLIDE 14: After the Game - Cleanup -->
-        <div class="slide bg-section" id="slide-14">
-            <div class="slide-content">
-                <div class="icon-large">🧹</div>
-                <h2 class="title-text">Clean Up</h2>
-                <p class="subtitle-text">Keep our barangay court clean. Pick up your trash.</p>
-            </div>
-        </div>
+      { t: 78, text: "During the game: play fair and follow the rules. No intentional fouls, no dangerous contact." },
+      { t: 92, text: "Use good sports communication: call plays clearly, avoid shouting insults, and help teammates stay calm." },
+      { t: 105, text: "Respect opponents. Compete hard, but never embarrass, taunt, or trash talk." },
+      { t: 118, text: "Respect officials. If you disagree, speak politely through your team captain. Never argue aggressively." },
+      { t: 131, text: "If someone gets injured: stop play, give space, and call for first aid. Do not crowd or record." },
 
-        <!-- SLIDE 15: Spectator Etiquette [NEW] -->
-        <div class="slide bg-section" id="slide-15">
-            <div class="slide-content">
-                <div class="icon-large">👨‍👩‍👧‍👦</div>
-                <h2 class="title-text">Spectators</h2>
-                <ul class="point-list">
-                    <li>Cheer positively</li>
-                    <li>No jeering or insults</li>
-                    <li>Respect the officials</li>
-                </ul>
-            </div>
-        </div>
+      { t: 155, text: "After the game: cool down. Walk, stretch, and let your heart rate return to normal." },
+      { t: 167, text: "Hydrate and recover. Report any pain or injuries immediately, even if it seems small." },
+      { t: 178, text: "Show respect: shake hands, thank opponents and officials, and accept the result with humility." },
+      { t: 188, text: "Clean up the venue. Return equipment, throw trash properly, and keep the barangay court safe for everyone." },
 
-        <!-- SLIDE 16: Conclusion -->
-        <div class="slide bg-outro" id="slide-16">
-            <div class="slide-content">
-                <div class="icon-large">🌟</div>
-                <h2 class="title-text">Let's Play!</h2>
-                <p class="subtitle-text">Enjoy the Linggo ng Kabataan Games.</p>
-                <p class="credit-text text-white mt-8">Project by: Clark Kent P. Dalman - 11 Johnston</p>
-            </div>
-        </div>
+      { t: 195, text: "Thank you for supporting safe sports. Let’s make Linggo ng Kabataan fun, fair, and injury free." },
+      { t: 204, text: "Created by Clark Kent P. Dalman, 11 Johnston." },
+    ];
 
-    </div>
+    // Captions are driven by NARRATION segments.
 
-    <div id="controls">
-        <button id="btn-play" class="btn" disabled>
-            <span>▶️</span> Play
-        </button>
-        <button id="btn-pause" class="btn" disabled>
-            <span>⏸️</span> Pause
-        </button>
-        <button id="btn-restart" class="btn" disabled>
-            <span>🔄</span> Restart
-        </button>
-    </div>
+    // -------------------------------
+    // State
+    // -------------------------------
+    const state = {
+      started: false,
+      playing: false,
+      t: 0,
+      lastFrame: performance.now(),
+      speed: 1,
+      captionsOn: true,
+      soundOn: false,
+      narrationOn: true,
+      sport: 'general',
+      quiz: {
+        t: 145,
+        active: false,
+        answered: false,
+      },
+      firedEvents: new Set(),
+      currentNarrationIndex: 0,
+      spoken: new Set(),
+      seeking: false,
+    };
 
-    <div class="mt-8 text-center text-gray-500 text-xs max-w-lg">
-        <p>Submitted to the SK Chairman. Deadline: January 16, 2026.</p>
-        <p>Note: This is a coded web-video presentation. Please ensure your device volume is up.</p>
-    </div>
+    // -------------------------------
+    // Canvas setup
+    // -------------------------------
+    const canvas = $("stage");
+    const ctx = canvas.getContext('2d');
 
-    <script>
-        // Narrative Script - Expanded for longer duration (~4-5 mins)
-        const scriptData = [
-            {
-                slideId: 'slide-0',
-                text: "Greetings, everyone! Welcome to the Linggo ng Kabataan Sports Celebration 2026. I am Clark Kent Dalman from 11 Johnston, appointed by the SK Chairman to represent the Sports Committee. Today, I will be presenting an important, comprehensive guide on safety precautions and proper sports etiquette that all players must observe.",
-                duration: 15000
-            },
-            {
-                slideId: 'slide-1',
-                text: "Sports bring our community together, but safety must always come first. Our goal for this video is to ensure that everyone enjoys the games while remaining safe. We are here to promote not just athleticism, but discipline, respect, and true sportsmanship throughout the tournament.",
-                duration: 15000
-            },
-            {
-                slideId: 'slide-2',
-                text: "Before we even step physically onto the court, we must prepare mentally. Sports require focus. Clear your mind of distractions before the game starts. Visualize your gameplay and maintain a calm attitude. A calm mind prevents rash decisions that often lead to unnecessary fouls or injuries. Remember, a focused player is a safe player.",
-                duration: 20000
-            },
-            {
-                slideId: 'slide-3',
-                text: "Let us discuss the physical preparations. What you do before the game is just as critical as how you play. A prepared athlete is a safe athlete.",
-                duration: 10000
-            },
-            {
-                slideId: 'slide-4',
-                text: "Rule number one: Always warm up correctly. Never jump into a high-intensity game with cold muscles. Spend at least 10 to 15 minutes stretching your legs, arms, and back. Do some light jogging. This routine increases blood flow and significantly reduces the risk of serious injuries like sprains, torn ligaments, or painful cramps.",
-                duration: 20000
-            },
-            {
-                slideId: 'slide-5',
-                text: "Next, check your gear carefully. Ensure you are wearing appropriate shoes with good grip to prevent slipping on the court. If your sport requires knee pads or mouthguards, use them; they are there for your protection. Also, strictly no jewelry is allowed. Please remove necklaces, earrings, watches, or rings before stepping onto the court to avoid accidental cuts or injuries.",
-                duration: 22000
-            },
-            {
-                slideId: 'slide-6',
-                text: "Hydration and nutrition are your body's fuel. Do not wait until the game starts to drink water. Begin hydrating hours before your match. Eat a light meal to maintain energy levels. Dehydration causes cramps, dizziness, and fatigue, which are dangerous in fast-paced games. Drink water, not sugary sodas, to stay at peak performance.",
-                duration: 22000
-            },
-            {
-                slideId: 'slide-7',
-                text: "Now, let's talk about the game itself. When the whistle blows, the competition begins. Emotions can run high, and the adrenaline kicks in. But remember: Play hard, but always play fair.",
-                duration: 12000
-            },
-            {
-                slideId: 'slide-8',
-                text: "Sportsmanship is the heart of our celebration. We must follow the rules of the game at all times. Respect the officials and referees. Their job is difficult, and their decisions are final. Even if you disagree with a call, maintain your composure. Do not argue or show aggression. Respect your opponents. Trash talking, taunting, or bullying has no place in our barangay league.",
-                duration: 25000
-            },
-            {
-                slideId: 'slide-9',
-                text: "Safety during the game is everyone's responsibility. Avoid unnecessary rough play or dangerous fouls that could hurt someone. Be aware of your surroundings—watch out for walls, benches, or slippery spots on the floor. And keep hydrating. Drink plenty of water during timeouts and breaks to prevent heat exhaustion.",
-                duration: 20000
-            },
-            {
-                slideId: 'slide-10',
-                text: "Conflict Resolution. In the heat of the game, adrenaline spikes and tempers may flare. This is normal, but violence is not. If you feel yourself getting angry, step away and take a deep breath. If an opponent plays dirty, do not retaliate. Let the referees handle it. Fighting leads to disqualification and ruins the fun for everyone.",
-                duration: 22000
-            },
-            {
-                slideId: 'slide-11',
-                text: "Emergency Protocols. Despite our best efforts, accidents can happen. If a player falls and stays down, do not crowd them. Give them space to breathe. Do not attempt to move an injured player, especially if it involves the head or back, as this could worsen the injury. Signal the standby medic or barangay health worker immediately. Safety is more important than the score.",
-                duration: 25000
-            },
-            {
-                slideId: 'slide-12',
-                text: "The game eventually ends, but your behavior leaves a lasting impression. Let's discuss proper etiquette after the final buzzer sounds.",
-                duration: 10000
-            },
-            {
-                slideId: 'slide-13',
-                text: "Regardless of the score, show respect. Walk over to the opposing team and shake their hands. If you won, be humble and congratulate them on a good fight. If you lost, accept defeat with grace and dignity. This camaraderie is the true spirit of Linggo ng Kabataan.",
-                duration: 18000
-            },
-            {
-                slideId: 'slide-14',
-                text: "We also respect our community spaces. Before you leave, help clean up the court. Pick up your empty water bottles, wrappers, and trash. Let's leave the venue clean for the next game and the next set of players.",
-                duration: 14000
-            },
-            {
-                slideId: 'slide-15',
-                text: "To our spectators, friends, and families: you are part of this event too. Your energy drives the players. Cheer loudly for your team, but never jeer or insult the opponents or referees. Set a positive example for the children watching. Let's make this environment safe and welcoming for players of all ages.",
-                duration: 20000
-            },
-            {
-                slideId: 'slide-16',
-                text: "Thank you for listening. Let us all work together to make this year's Linggo ng Kabataan a safe, fun, and memorable experience for everyone. Good luck to all the teams! This has been Clark Kent Dalman. Let the games begin!",
-                duration: 16000
-            }
-        ];
+    const V_W = 1920;
+    const V_H = 1080;
 
-        // State
-        let currentStep = 0;
-        let isPlaying = false;
-        let synth = window.speechSynthesis;
-        let utterance = null;
-        let timeouts = [];
-        let totalDuration = 0;
-        let startTime = 0;
-        let animationFrameId;
+    function resizeCanvas(){
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.max(1, Math.min(2.25, window.devicePixelRatio || 1));
+      canvas.width = Math.floor(rect.width * dpr);
+      canvas.height = Math.floor(rect.height * dpr);
+      ctx.setTransform(canvas.width / V_W, 0, 0, canvas.height / V_H, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
 
-        // Elements
-        const captionText = document.getElementById('caption-text');
-        const progressBar = document.getElementById('progress-bar');
-        const btnPlay = document.getElementById('btn-play');
-        const btnPause = document.getElementById('btn-pause');
-        const btnRestart = document.getElementById('btn-restart');
-        const startOverlay = document.getElementById('start-overlay');
+    // -------------------------------
+    // Web Audio (music + SFX)
+    // -------------------------------
+    let audioCtx = null;
+    let masterGain = null;
+    let musicGain = null;
+    let sfxGain = null;
+    let musicTimer = null;
+    let musicNextTime = 0;
+    let musicStep = 0;
 
-        // Setup
-        function init() {
-            // Calculate pseudo total duration
-            totalDuration = scriptData.reduce((acc, item) => acc + item.duration, 0);
-            
-            // Button listeners
-            btnPlay.addEventListener('click', resumeVideo);
-            btnPause.addEventListener('click', pauseVideo);
-            btnRestart.addEventListener('click', restartVideo);
-            startOverlay.addEventListener('click', startVideo);
+    function ensureAudio(){
+      if (audioCtx) return;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = parseFloat($("vol").value);
+      masterGain.connect(audioCtx.destination);
+
+      musicGain = audioCtx.createGain();
+      musicGain.gain.value = 0.22;
+      musicGain.connect(masterGain);
+
+      sfxGain = audioCtx.createGain();
+      sfxGain.gain.value = 0.9;
+      sfxGain.connect(masterGain);
+    }
+
+    function setMasterVolume(v){
+      if (!masterGain) return;
+      masterGain.gain.setTargetAtTime(v, audioCtx.currentTime, 0.01);
+    }
+
+    function playTone(freq, start, dur, type='sine', gain=0.04, destination=musicGain){
+      if (!audioCtx) return;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      const f = audioCtx.createBiquadFilter();
+      f.type = 'lowpass';
+      f.frequency.value = 2200;
+
+      o.type = type;
+      o.frequency.setValueAtTime(freq, start);
+
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(gain, start + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+      o.connect(f);
+      f.connect(g);
+      g.connect(destination);
+      o.start(start);
+      o.stop(start + dur + 0.03);
+    }
+
+    function playNoiseWhoosh(atTime, dur=0.35, gain=0.22){
+      if (!audioCtx) return;
+      const len = Math.max(1, Math.floor(audioCtx.sampleRate * dur));
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i=0;i<len;i++){
+        // Pink-ish noise-ish
+        const t = i/len;
+        data[i] = (Math.random()*2-1) * (1 - t) * 0.8;
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(800, atTime);
+      bp.frequency.exponentialRampToValueAtTime(2400, atTime + dur);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(0.0001, atTime);
+      g.gain.exponentialRampToValueAtTime(gain, atTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, atTime + dur);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(sfxGain);
+      src.start(atTime);
+      src.stop(atTime + dur + 0.02);
+    }
+
+    function playWhistle(){
+      if (!audioCtx) return;
+      const t0 = audioCtx.currentTime + 0.01;
+      // Two quick tones with a slight sweep
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      const f = audioCtx.createBiquadFilter();
+      f.type = 'highpass';
+      f.frequency.value = 700;
+
+      o.type = 'square';
+      o.frequency.setValueAtTime(1400, t0);
+      o.frequency.linearRampToValueAtTime(2200, t0 + 0.12);
+      o.frequency.linearRampToValueAtTime(1600, t0 + 0.24);
+
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.28);
+
+      o.connect(f);
+      f.connect(g);
+      g.connect(sfxGain);
+      o.start(t0);
+      o.stop(t0 + 0.3);
+    }
+
+    function startMusic(){
+      if (!audioCtx) return;
+      stopMusic();
+      const tempo = 92; // calm, informative
+      const spb = 60 / tempo; // seconds per beat
+      const stepsPerBeat = 2; // eighth notes
+      const stepDur = spb / stepsPerBeat;
+
+      // Simple chord progression in A minor-ish: Am, F, C, G
+      const chords = [
+        { root: 220.00, triad: [220.00, 261.63, 329.63] }, // A3, C4, E4
+        { root: 174.61, triad: [174.61, 220.00, 261.63] }, // F3, A3, C4
+        { root: 196.00, triad: [196.00, 246.94, 293.66] }, // G3-ish for motion
+        { root: 196.00, triad: [196.00, 246.94, 293.66] },
+      ];
+
+      musicNextTime = audioCtx.currentTime + 0.08;
+      musicStep = 0;
+
+      const scheduleAhead = 0.6;
+      musicTimer = setInterval(() => {
+        if (!audioCtx) return;
+        while (musicNextTime < audioCtx.currentTime + scheduleAhead) {
+          const bar = Math.floor(musicStep / 16) % 4;
+          const stepInBar = musicStep % 16;
+          const chord = chords[bar];
+
+          // Light kick on 1 and 9
+          if (stepInBar === 0 || stepInBar === 8) {
+            playTone(60, musicNextTime, 0.11, 'sine', 0.07, musicGain);
+          }
+          // Soft hat
+          if (stepInBar % 2 === 1) {
+            playNoiseWhoosh(musicNextTime, 0.05, 0.04);
+          }
+          // Bass
+          if (stepInBar === 0 || stepInBar === 6 || stepInBar === 8 || stepInBar === 14) {
+            playTone(chord.root / 2, musicNextTime, 0.22, 'triangle', 0.045, musicGain);
+          }
+          // Pad chord every half bar
+          if (stepInBar === 0 || stepInBar === 8) {
+            const start = musicNextTime;
+            chord.triad.forEach((f, i) => playTone(f, start, stepDur * 8, 'sine', 0.015 + i*0.003, musicGain));
+          }
+
+          musicNextTime += stepDur;
+          musicStep++;
+        }
+      }, 80);
+    }
+
+    function stopMusic(){
+      if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+      }
+    }
+
+    // -------------------------------
+    // Speech Synthesis (narration)
+    // -------------------------------
+    let voices = [];
+    let chosenVoiceURI = '';
+
+    function loadVoices(){
+      voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      const select = $("voiceSelect");
+      select.innerHTML = '';
+
+      const preferred = [
+        (v) => /en\-ph/i.test(v.lang),
+        (v) => /en\-us/i.test(v.lang),
+        (v) => /en\-gb/i.test(v.lang),
+        (v) => /en/i.test(v.lang)
+      ];
+
+      const sorted = [...voices].sort((a,b) => {
+        const score = (v) => {
+          let s = 999;
+          preferred.forEach((fn, idx) => { if (fn(v)) s = Math.min(s, idx); });
+          if (v.localService) s -= 0.2;
+          return s;
+        };
+        return score(a) - score(b);
+      });
+
+      if (!sorted.length){
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'No voices detected (captions still available)';
+        select.appendChild(opt);
+        return;
+      }
+
+      sorted.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})${v.localService ? '' : ' • online'}`;
+        select.appendChild(opt);
+      });
+
+      // Default to best match
+      if (!chosenVoiceURI) chosenVoiceURI = sorted[0].voiceURI;
+      select.value = chosenVoiceURI;
+    }
+
+    function getVoiceByURI(uri){
+      return voices.find(v => v.voiceURI === uri) || null;
+    }
+
+    function speak(text){
+      if (!state.soundOn || !state.narrationOn) return;
+      if (!window.speechSynthesis) return;
+      try{
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        const v = getVoiceByURI(chosenVoiceURI);
+        if (v) u.voice = v;
+        u.rate = 1.0;
+        u.pitch = 1.0;
+        u.volume = 1.0;
+        window.speechSynthesis.speak(u);
+      }catch(e){
+        // ignore
+      }
+    }
+
+    function cancelSpeech(){
+      if (!window.speechSynthesis) return;
+      try{ window.speechSynthesis.cancel(); }catch(e){}
+    }
+
+    function maybeSpeakForTime(){
+      if (!state.soundOn || !state.narrationOn) return;
+      if (!window.speechSynthesis) return;
+      // If currently speaking, don't interrupt.
+      if (window.speechSynthesis.speaking) return;
+
+      // Speak next narration segment if time is reached.
+      for (let i=0;i<NARRATION.length;i++){
+        const seg = NARRATION[i];
+        if (state.t >= seg.t && !state.spoken.has(i)){
+          // Mark all earlier as spoken to avoid backtracking.
+          for (let j=0;j<=i;j++) state.spoken.add(j);
+          state.currentNarrationIndex = i;
+          speak(seg.text);
+          break;
+        }
+      }
+    }
+
+    function captionForTime(t){
+      if (!state.captionsOn) return '';
+      // find last segment whose t <= current
+      let idx = 0;
+      for (let i=0;i<NARRATION.length;i++){
+        if (t >= NARRATION[i].t) idx = i;
+        else break;
+      }
+      return NARRATION[idx]?.text || '';
+    }
+
+    // -------------------------------
+    // Events (SFX cues)
+    // -------------------------------
+    const EVENTS = [
+      { t: 0.5, id: 'whoosh0', fn: () => playNoiseWhoosh(audioCtx.currentTime + 0.01, 0.28, 0.18) },
+      { t: 12.0, id: 'whistle1', fn: () => playWhistle() },
+      { t: 78.0, id: 'whoosh1', fn: () => playNoiseWhoosh(audioCtx.currentTime + 0.01, 0.28, 0.18) },
+      { t: 145.0, id: 'whistleQuiz', fn: () => playWhistle() },
+      { t: 155.0, id: 'whoosh2', fn: () => playNoiseWhoosh(audioCtx.currentTime + 0.01, 0.28, 0.18) },
+      { t: 195.0, id: 'whoosh3', fn: () => playNoiseWhoosh(audioCtx.currentTime + 0.01, 0.28, 0.18) },
+    ];
+
+    function fireEventsForTime(){
+      if (!state.soundOn || !audioCtx) return;
+      for (const ev of EVENTS){
+        if (state.t >= ev.t && !state.firedEvents.has(ev.id)){
+          state.firedEvents.add(ev.id);
+          try{ ev.fn(); }catch(e){}
+        }
+      }
+    }
+
+    function resetEventsForSeek(){
+      state.firedEvents.clear();
+      for (const ev of EVENTS){
+        if (state.t >= ev.t) state.firedEvents.add(ev.id);
+      }
+    }
+
+    // -------------------------------
+    // Scene helpers (canvas drawing)
+    // -------------------------------
+    function drawBackground(){
+      // Gradient sky
+      const g = ctx.createLinearGradient(0, 0, 0, V_H);
+      g.addColorStop(0, '#0b1228');
+      g.addColorStop(0.55, '#070b18');
+      g.addColorStop(1, '#020617');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, V_W, V_H);
+
+      // Subtle moving glow
+      const t = state.t;
+      const cx = 350 + Math.sin(t*0.25)*80;
+      const cy = 220 + Math.cos(t*0.18)*70;
+      const rg = ctx.createRadialGradient(cx, cy, 10, cx, cy, 620);
+      rg.addColorStop(0, 'rgba(56,189,248,0.18)');
+      rg.addColorStop(0.55, 'rgba(99,102,241,0.10)');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg;
+      ctx.fillRect(0,0,V_W,V_H);
+
+      // vignette
+      const vg = ctx.createRadialGradient(V_W/2, V_H/2, 100, V_W/2, V_H/2, 900);
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, 'rgba(0,0,0,0.55)');
+      ctx.fillStyle = vg;
+      ctx.fillRect(0,0,V_W,V_H);
+    }
+
+    function drawCourt(){
+      // Floor
+      ctx.fillStyle = 'rgba(30,41,59,0.62)';
+      ctx.fillRect(0, 660, V_W, 420);
+      // Court lines
+      ctx.strokeStyle = 'rgba(226,232,240,0.22)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(240, 720, V_W-480, 300);
+      ctx.beginPath();
+      ctx.moveTo(V_W/2, 720);
+      ctx.lineTo(V_W/2, 1020);
+      ctx.stroke();
+      // Center circle
+      ctx.beginPath();
+      ctx.arc(V_W/2, 870, 80, 0, Math.PI*2);
+      ctx.stroke();
+    }
+
+    function drawBall(x,y,r, style='basketball'){
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.fillStyle = style==='volleyball' ? 'rgba(248,250,252,0.95)' : style==='badminton' ? 'rgba(226,232,240,0.95)' : 'rgba(251,146,60,0.95)';
+      ctx.beginPath();
+      ctx.arc(0,0,r,0,Math.PI*2);
+      ctx.fill();
+      if (style==='basketball'){
+        ctx.strokeStyle = 'rgba(15,23,42,0.55)';
+        ctx.lineWidth = Math.max(2, r*0.12);
+        ctx.beginPath();
+        ctx.arc(0,0,r*0.98,0,Math.PI*2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-r,0);ctx.lineTo(r,0);
+        ctx.moveTo(0,-r);ctx.lineTo(0,r);
+        ctx.stroke();
+      } else if (style==='volleyball'){
+        ctx.strokeStyle = 'rgba(15,23,42,0.25)';
+        ctx.lineWidth = Math.max(2, r*0.10);
+        for (let i=0;i<3;i++){
+          ctx.beginPath();
+          ctx.arc(0,0,r*0.92, (i*2*Math.PI)/3 - 0.2, (i*2*Math.PI)/3 + 1.6);
+          ctx.stroke();
+        }
+      } else if (style==='badminton'){
+        // shuttlecock simplified
+        ctx.fillStyle = 'rgba(148,163,184,0.65)';
+        ctx.beginPath();
+        ctx.ellipse(0, r*0.3, r*0.9, r*0.65, 0, 0, Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(248,250,252,0.95)';
+        ctx.beginPath();
+        ctx.ellipse(0, -r*0.2, r*0.55, r*0.65, 0, 0, Math.PI*2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawIcon(type, x, y, s, pulse=0){
+      const p = 1 + pulse*0.06;
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(s*p, s*p);
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (type==='water'){
+        ctx.fillStyle = 'rgba(56,189,248,0.25)';
+        ctx.strokeStyle = 'rgba(56,189,248,0.9)';
+        ctx.beginPath();
+        ctx.roundRect(-30,-60,60,120,18);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(56,189,248,0.25)';
+        ctx.beginPath();
+        ctx.roundRect(-20,-42,40,74,14);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(226,232,240,0.85)';
+        ctx.beginPath();
+        ctx.roundRect(-18,-78,36,18,8);
+        ctx.fill();
+      } else if (type==='shoe'){
+        ctx.strokeStyle = 'rgba(251,191,36,0.95)';
+        ctx.fillStyle = 'rgba(251,191,36,0.18)';
+        ctx.beginPath();
+        ctx.moveTo(-60,20);
+        ctx.quadraticCurveTo(-25,-10, 0, 10);
+        ctx.quadraticCurveTo(20,25, 60,10);
+        ctx.lineTo(60,40);
+        ctx.lineTo(-60,40);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-20,12);
+        ctx.lineTo(20,12);
+        ctx.stroke();
+      } else if (type==='shield'){
+        ctx.strokeStyle = 'rgba(34,197,94,0.95)';
+        ctx.fillStyle = 'rgba(34,197,94,0.12)';
+        ctx.beginPath();
+        ctx.moveTo(0,-70);
+        ctx.quadraticCurveTo(55,-55,55,0);
+        ctx.quadraticCurveTo(55,40,0,70);
+        ctx.quadraticCurveTo(-55,40,-55,0);
+        ctx.quadraticCurveTo(-55,-55,0,-70);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(34,197,94,0.75)';
+        ctx.beginEPath?.();
+        ctx.beginPath();
+        ctx.moveTo(0,-40);
+        ctx.lineTo(0,50);
+        ctx.moveTo(-30,5);
+        ctx.lineTo(30,5);
+        ctx.stroke();
+      } else if (type==='whistle'){
+        ctx.strokeStyle = 'rgba(226,232,240,0.85)';
+        ctx.fillStyle = 'rgba(226,232,240,0.14)';
+        ctx.beginPath();
+        ctx.roundRect(-60,-30,85,60,14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(30,0,26,0,Math.PI*2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(30,0,10,0,Math.PI*2);
+        ctx.fillStyle = 'rgba(226,232,240,0.22)';
+        ctx.fill();
+      } else if (type==='handshake'){
+        ctx.strokeStyle = 'rgba(148,163,184,0.9)';
+        ctx.fillStyle = 'rgba(148,163,184,0.12)';
+        ctx.beginPath();
+        ctx.roundRect(-70,-20,80,40,14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.roundRect(-10,-20,80,40,14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(56,189,248,0.8)';
+        ctx.beginPath();
+        ctx.moveTo(-10,-18);
+        ctx.lineTo(10,18);
+        ctx.stroke();
+      } else if (type==='firstaid'){
+        ctx.strokeStyle = 'rgba(248,113,113,0.95)';
+        ctx.fillStyle = 'rgba(248,113,113,0.12)';
+        ctx.beginPath();
+        ctx.roundRect(-70,-50,140,100,18);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0,-30);ctx.lineTo(0,30);
+        ctx.moveTo(-30,0);ctx.lineTo(30,0);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawPerson(x, y, scale, options={}){
+      const { pose=0, color='rgba(56,189,248,0.95)', accent='rgba(226,232,240,0.85)' } = options;
+      // Simple stylized figure with animated limbs.
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.scale(scale, scale);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const swing = Math.sin(pose) * 18;
+      const swing2 = Math.cos(pose*1.3) * 16;
+
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.25)';
+      ctx.beginPath();
+      ctx.ellipse(0, 160, 70, 18, 0, 0, Math.PI*2);
+      ctx.fill();
+
+      // Body
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 18;
+
+      // Torso
+      ctx.beginPath();
+      ctx.moveTo(0, 40);
+      ctx.lineTo(0, 120);
+      ctx.stroke();
+
+      // Head
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.arc(0, 10, 26, 0, Math.PI*2);
+      ctx.fill();
+
+      // Arms
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.moveTo(0, 55);
+      ctx.lineTo(-70, 80 + swing);
+      ctx.moveTo(0, 55);
+      ctx.lineTo(70, 80 - swing);
+      ctx.stroke();
+
+      // Legs
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 16;
+      ctx.beginPath();
+      ctx.moveTo(0, 120);
+      ctx.lineTo(-45, 165 + swing2);
+      ctx.moveTo(0, 120);
+      ctx.lineTo(45, 165 - swing2);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawTitleBlock(title, subtitle, tIn, tOut){
+      // tIn: 0..1 for enter, tOut: 0..1 for exit
+      const enter = easeOutCubic(clamp(tIn,0,1));
+      const exit = smoothstep(clamp(tOut,0,1));
+      const alpha = clamp(enter * (1 - exit), 0, 1);
+
+      const x = lerp(-120, 110, enter);
+      const y = 130;
+
+      // Panel
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = 'rgba(2,6,23,0.55)';
+      ctx.strokeStyle = 'rgba(56,189,248,0.35)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(x, y, 920, 210, 26);
+      ctx.fill();
+      ctx.stroke();
+
+      // Accent bar
+      ctx.fillStyle = 'rgba(56,189,248,0.95)';
+      ctx.beginPath();
+      ctx.roundRect(x+22, y+24, 10, 162, 999);
+      ctx.fill();
+
+      // Text
+      ctx.fillStyle = 'rgba(248,250,252,0.96)';
+      ctx.font = '700 52px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial';
+      ctx.fillText(title, x+52, y+86);
+      ctx.fillStyle = 'rgba(226,232,240,0.82)';
+      ctx.font = '500 28px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial';
+      wrapText(subtitle, x+52, y+130, 840, 36);
+      ctx.restore();
+    }
+
+    function wrapText(text, x, y, maxWidth, lineHeight){
+      const words = String(text).split(' ');
+      let line = '';
+      let yy = y;
+      for (let n=0;n<words.length;n++){
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0){
+          ctx.fillText(line, x, yy);
+          line = words[n] + ' ';
+          yy += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, yy);
+    }
+
+    // -------------------------------
+    // Scene rendering (by time)
+    // -------------------------------
+    function getSceneLabel(t){
+      if (t < 12) return 'Intro';
+      if (t < 78) return 'Before the Game';
+      if (t < 155) return 'During the Game';
+      if (t < 195) return 'After the Game';
+      return 'Closing';
+    }
+
+    function sportLabel(v){
+      if (v==='basketball') return 'Basketball';
+      if (v==='volleyball') return 'Volleyball';
+      if (v==='badminton') return 'Badminton';
+      return 'General';
+    }
+
+    function renderFrame(){
+      drawBackground();
+
+      const t = state.t;
+      const sport = state.sport;
+
+      // Common base
+      drawCourt();
+
+      // Floating particles
+      for (let i=0;i<18;i++){
+        const px = (i*133 + (t*22)) % (V_W+240) - 120;
+        const py = 120 + (i*57 % 360) + Math.sin(t*0.6 + i)*20;
+        ctx.fillStyle = `rgba(226,232,240,${0.05 + (i%5)*0.008})`;
+        ctx.beginPath();
+        ctx.arc(px, py, 2 + (i%3), 0, Math.PI*2);
+        ctx.fill();
+      }
+
+      // Scene-specific animations
+      if (t < 12){
+        const p = t/12;
+        drawTitleBlock(
+          'Sports Safety & Etiquette',
+          'Linggo ng Kabataan • Before, During, After the Games (with sound + interactive checkpoint)',
+          clamp(p/0.35,0,1),
+          clamp((p-0.88)/0.12,0,1)
+        );
+
+        // Animated ball and teammates
+        const bounce = Math.abs(Math.sin(t*1.8));
+        const bx = 1220 + Math.sin(t*0.7)*240;
+        const by = 690 - bounce*140;
+        drawBall(bx, by, 36, sport==='general' ? 'basketball' : sport);
+        drawPerson(1250, 735, 1.2, { pose: t*2.2, color: 'rgba(56,189,248,0.9)' });
+        drawPerson(1500, 760, 1.05, { pose: t*2.0 + 1.4, color: 'rgba(99,102,241,0.9)' });
+
+        // Tagline
+        ctx.save();
+        ctx.globalAlpha = clamp((t-2)/5,0,1);
+        ctx.fillStyle = 'rgba(226,232,240,0.75)';
+        ctx.font = '500 26px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial';
+        ctx.fillText('Safe participation • Discipline • Respect • Sportsmanship', 110, 380);
+        ctx.restore();
+      }
+      else if (t < 78){
+        const local = (t-12)/(78-12);
+        drawTitleBlock(
+          'Before the Game',
+          'Warm up • Hydrate • Proper gear • Safe playing area • Know your limits',
+          clamp(local/0.18,0,1),
+          clamp((local-0.92)/0.08,0,1)
+        );
+
+        // Animated prep stations
+        const pulse = (Math.sin(t*2.2)+1)/2;
+        drawIcon('water', 1150, 310, 1.0, pulse);
+        drawIcon('shoe', 1400, 320, 0.9, pulse);
+        drawIcon('shield', 1650, 320, 0.9, pulse);
+
+        // Warm-up jog
+        const run = (t-12)*0.7;
+        const x = 360 + (run*220) % (V_W-720);
+        drawPerson(x, 760, 1.15, { pose: run*3.2, color: 'rgba(34,197,94,0.92)' });
+        drawPerson(x+220, 790, 1.05, { pose: run*3.0 + 1, color: 'rgba(56,189,248,0.92)' });
+
+        // Hazard check animation
+        const check = smoothstep(clamp((local-0.50)/0.25, 0, 1));
+        ctx.save();
+        ctx.globalAlpha = check;
+        ctx.strokeStyle = 'rgba(248,113,113,0.7)';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(1520, 880);
+        ctx.lineTo(1680, 980);
+        ctx.moveTo(1680, 880);
+        ctx.lineTo(1520, 980);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(248,113,113,0.10)';
+        ctx.beginPath();
+        ctx.roundRect(1470, 840, 260, 200, 24);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = clamp((local-0.22)/0.25,0,1);
+        ctx.fillStyle = 'rgba(226,232,240,0.65)';
+        ctx.font = '600 26px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial';
+        ctx.fillText('Prep Stations', 1120, 220);
+        ctx.restore();
+      }
+      else if (t < 155){
+        const local = (t-78)/(155-78);
+        drawTitleBlock(
+          'During the Game',
+          'Fair play • Respect opponents and officials • Safe contact • Stop for injuries',
+          clamp(local/0.14,0,1),
+          clamp((local-0.92)/0.08,0,1)
+        );
+
+        // Action play
+        const a = (t-78);
+        const bx = 980 + Math.sin(a*1.0)*420;
+        const by = 700 - (Math.abs(Math.sin(a*1.5))*200);
+        drawBall(bx, by, 34, state.sport==='general' ? 'basketball' : state.sport);
+
+        drawPerson(740, 780, 1.1, { pose: a*2.3, color: 'rgba(99,102,241,0.92)' });
+        drawPerson(1220, 800, 1.1, { pose: a*2.0 + 1.2, color: 'rgba(56,189,248,0.92)' });
+        drawPerson(1540, 790, 1.05, { pose: a*2.2 + 2.2, color: 'rgba(34,197,94,0.92)' });
+
+        // Ref + whistle icon
+        const refIn = smoothstep(clamp((local-0.30)/0.18,0,1));
+        ctx.save();
+        ctx.globalAlpha = refIn;
+        drawPerson(220, 780, 1.0, { pose: a*1.2, color: 'rgba(148,163,184,0.92)', accent: 'rgba(248,250,252,0.88)' });
+        drawIcon('whistle', 250, 560, 0.7, (Math.sin(t*2.2)+1)/2);
+        ctx.restore();
+
+        // Injury safety moment highlight (around 131s narration)
+        const injuryCue = smoothstep(clamp((t-128)/6,0,1)) * (1 - smoothstep(clamp((t-145)/6,0,1)));
+        if (injuryCue > 0.001){
+          ctx.save();
+          ctx.globalAlpha = injuryCue;
+          ctx.fillStyle = 'rgba(248,113,113,0.10)';
+          ctx.strokeStyle = 'rgba(248,113,113,0.65)';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.roundRect(1100, 180, 700, 180, 22);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(248,250,252,0.95)';
+          ctx.font = '700 34px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial';
+          ctx.fillText('If injured: STOP PLAY', 1140, 245);
+          ctx.fillStyle = 'rgba(226,232,240,0.86)';
+          ctx.font = '500 24px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial';
+          ctx.fillText('Call for first aid • Give space • No crowding • No recording', 1140, 290);
+          drawIcon('firstaid', 1740, 270, 0.65, (Math.sin(t*3)+1)/2);
+          ctx.restore();
+        }
+      }
+      else if (t < 195){
+        const local = (t-155)/(195-155);
+        drawTitleBlock(
+          'After the Game',
+          'Cool down • Hydrate • Report injuries • Shake hands • Clean up',
+          clamp(local/0.18,0,1),
+          clamp((local-0.92)/0.08,0,1)
+        );
+
+        const a = (t-155);
+        // Cooldown stretch
+        drawPerson(520, 800, 1.15, { pose: a*1.3, color: 'rgba(34,197,94,0.92)' });
+        drawPerson(780, 820, 1.05, { pose: a*1.1 + 1.6, color: 'rgba(56,189,248,0.92)' });
+
+        // Handshake + cleanup icons
+        const pulse = (Math.sin(t*2.2)+1)/2;
+        drawIcon('handshake', 1280, 330, 1.0, pulse);
+        drawIcon('water', 1540, 330, 0.85, pulse);
+        drawIcon('shield', 1760, 330, 0.85, pulse);
+
+        // Simple broom-ish cleanup animation
+        const sweep = smoothstep(clamp((local-0.55)/0.35,0,1));
+        ctx.save();
+        ctx.globalAlpha = sweep;
+        ctx.strokeStyle = 'rgba(226,232,240,0.55)';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(1380, 860);
+        ctx.lineTo(1580, 1020);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(226,232,240,0.14)';
+        ctx.beginPath();
+        ctx.roundRect(1570, 1000, 120, 30, 12);
+        ctx.fill();
+        ctx.restore();
+      }
+      else {
+        const local = (t-195)/(VIDEO_DURATION-195);
+        drawTitleBlock(
+          'Closing',
+          'Represent the barangay: safety first, respect always, sportsmanship in every play.',
+          clamp(local/0.25,0,1),
+          clamp((local-0.92)/0.08,0,1)
+        );
+
+        // Animated credit plate
+        const p = smoothstep(clamp((local-0.15)/0.55,0,1));
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.fillStyle = 'rgba(2,6,23,0.55)';
+        ctx.strokeStyle = 'rgba(99,102,241,0.35)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(110, 760, 900, 210, 26);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(248,250,252,0.95)';
+        ctx.font = '700 40px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial';
+        ctx.fillText('Created by', 160, 835);
+        ctx.font = '800 48px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial';
+        ctx.fillText('Clark Kent P. Dalman', 160, 900);
+        ctx.fillStyle = 'rgba(226,232,240,0.85)';
+        ctx.font = '600 28px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial';
+        ctx.fillText('11 Johnston', 160, 942);
+        ctx.restore();
+
+        // Celebration sparkles
+        for (let i=0;i<28;i++){
+          const ang = (i/28)*Math.PI*2 + t*0.4;
+          const rr = 180 + (i%6)*40 + Math.sin(t*1.2+i)*12;
+          const x = 1450 + Math.cos(ang)*rr;
+          const y = 520 + Math.sin(ang)*rr*0.65;
+          ctx.fillStyle = `rgba(56,189,248,${0.05 + (i%7)*0.01})`;
+          ctx.beginPath();
+          ctx.arc(x, y, 3 + (i%4), 0, Math.PI*2);
+          ctx.fill();
+        }
+      }
+
+      // Bottom safe margin mask behind HUD area for clarity
+      ctx.fillStyle = 'rgba(2,6,23,0.10)';
+      ctx.fillRect(0, 860, V_W, 220);
+
+      // Corner bug
+      ctx.save();
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = 'rgba(15,23,42,0.35)';
+      ctx.strokeStyle = 'rgba(56,189,248,0.25)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(V_W-520, 24, 496, 64, 18);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(226,232,240,0.85)';
+      ctx.font = '700 22px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial';
+      ctx.fillText('Linggo ng Kabataan • Sports Safety', V_W-496, 65);
+      ctx.restore();
+    }
+
+    // -------------------------------
+    // UI + Interaction
+    // -------------------------------
+    function setPlaying(v){
+      state.playing = v;
+      $("btnPlay").textContent = v ? 'Pause' : 'Play';
+      if (v) {
+        // try to resume audio context
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+      }
+    }
+
+    function setSound(v){
+      state.soundOn = v;
+      $("btnSound").textContent = `Sound: ${v ? 'On' : 'Off'}`;
+      if (v){
+        ensureAudio();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
+        startMusic();
+        // allow narration to start
+      } else {
+        stopMusic();
+        cancelSpeech();
+      }
+    }
+
+    function setNarration(v){
+      state.narrationOn = v;
+      $("btnNarration").textContent = `Narration: ${v ? 'On' : 'Off'}`;
+      if (!v) cancelSpeech();
+      // If turning on during playback, speak next when appropriate.
+    }
+
+    function setCaptions(v){
+      state.captionsOn = v;
+      $("btnCaptions").textContent = `Captions: ${v ? 'On' : 'Off'}`;
+      $("caption").textContent = v ? captionForTime(state.t) : '';
+    }
+
+    function jumpTo(t){
+      state.t = clamp(t, 0, VIDEO_DURATION);
+      $("seek").value = (state.t/VIDEO_DURATION).toString();
+      $("timeNow").textContent = formatTime(state.t);
+      $("caption").textContent = captionForTime(state.t);
+      // Reset narration and events for consistent behavior
+      resetEventsForSeek();
+      state.spoken.clear();
+      for (let i=0;i<NARRATION.length;i++) if (state.t >= NARRATION[i].t) state.spoken.add(i);
+      cancelSpeech();
+      maybeSpeakForTime();
+      if (state.t >= VIDEO_DURATION - 0.01) showEnd();
+      else hideEnd();
+    }
+
+    function buildChapters(){
+      const el = $("chapters");
+      el.innerHTML = '';
+      CHAPTERS.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left px-3 py-2 rounded-xl border border-slate-700/70 bg-slate-950/30 hover:bg-slate-900/40';
+        btn.innerHTML = `<div class="flex items-center justify-between gap-2"><div class="text-sm text-slate-100 font-medium">${ch.label}</div><div class="text-xs text-slate-400 mono">${formatTime(ch.t)}</div></div>`;
+        btn.addEventListener('click', () => {
+          hideQuiz();
+          jumpTo(ch.t);
+          setPlaying(true);
+        });
+        el.appendChild(btn);
+      });
+    }
+
+    function showQuiz(){
+      if (state.quiz.answered) return;
+      state.quiz.active = true;
+      setPlaying(false);
+      cancelSpeech();
+      $("quizOverlay").classList.remove('hidden');
+      $("quizOverlay").classList.add('flex');
+      $("quizTime").textContent = `@ ${formatTime(state.t)}`;
+      $("quizFeedback").innerHTML = '';
+      $("btnQuizResume").classList.add('hidden');
+      // SFX cue
+      if (state.soundOn) { ensureAudio(); playWhistle(); }
+      // Optional spoken question
+      if (state.soundOn && state.narrationOn){
+        speak('Checkpoint. What should you do first if someone gets injured? Choose the best answer to continue.');
+      }
+    }
+
+    function hideQuiz(){
+      state.quiz.active = false;
+      $("quizOverlay").classList.add('hidden');
+      $("quizOverlay").classList.remove('flex');
+    }
+
+    function showEnd(){
+      $("endOverlay").classList.remove('hidden');
+      $("endOverlay").classList.add('flex');
+    }
+    function hideEnd(){
+      $("endOverlay").classList.add('hidden');
+      $("endOverlay").classList.remove('flex');
+    }
+
+    // -------------------------------
+    // Main loop
+    // -------------------------------
+    function tick(now){
+      const dt = Math.min(0.05, (now - state.lastFrame) / 1000);
+      state.lastFrame = now;
+
+      if (state.started && state.playing && !state.quiz.active){
+        state.t += dt * state.speed;
+        if (state.t >= VIDEO_DURATION){
+          state.t = VIDEO_DURATION;
+          setPlaying(false);
+          showEnd();
         }
 
-        function startVideo() {
-            startOverlay.style.display = 'none';
-            btnPlay.disabled = false;
-            btnPause.disabled = false;
-            btnRestart.disabled = false;
-            playStep(0);
+        // Quiz trigger
+        if (!state.quiz.answered && state.t >= state.quiz.t && state.t < state.quiz.t + 0.6){
+          showQuiz();
         }
 
-        function playStep(index) {
-            if (index >= scriptData.length) {
-                isPlaying = false;
-                captionText.textContent = "End of Presentation";
-                return;
-            }
+        // Audio events
+        fireEventsForTime();
 
-            currentStep = index;
-            isPlaying = true;
-            
-            // Update Visuals
-            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
-            const currentSlide = document.getElementById(scriptData[index].slideId);
-            if(currentSlide) currentSlide.classList.add('active');
+        // Speech
+        maybeSpeakForTime();
+      }
 
-            // Update Caption
-            captionText.textContent = scriptData[index].text;
+      // UI updates
+      $("timeNow").textContent = formatTime(state.t);
+      $("sceneChip").textContent = getSceneLabel(state.t);
+      $("sportChip").textContent = sportLabel(state.sport);
+      if (!state.seeking){
+        $("seek").value = (state.t/VIDEO_DURATION).toString();
+      }
+      if (state.captionsOn && !state.quiz.active){
+        $("caption").textContent = captionForTime(state.t);
+      }
 
-            // Audio
-            speak(scriptData[index].text, () => {
-                // On End of speech
-                playStep(index + 1);
-            });
+      renderFrame();
+      requestAnimationFrame(tick);
+    }
+
+    // -------------------------------
+    // Wire UI
+    // -------------------------------
+    function startExperience({ sound }){
+      state.started = true;
+      $("startOverlay").classList.add('hidden');
+      if (sound){
+        ensureAudio();
+        setSound(true);
+      } else {
+        setSound(false);
+      }
+      setPlaying(true);
+      // Narration will kick in automatically when time reaches segments.
+      maybeSpeakForTime();
+    }
+
+    $("btnStart").addEventListener('click', () => startExperience({ sound: true }));
+    $("btnStartMuted").addEventListener('click', () => startExperience({ sound: false }));
+
+    $("btnPlay").addEventListener('click', () => {
+      if (!state.started) return;
+      if (state.quiz.active) return;
+      setPlaying(!state.playing);
+      if (state.playing) maybeSpeakForTime();
+    });
+
+    $("btnSound").addEventListener('click', async () => {
+      if (!state.started){
+        // allow enabling sound even before start by forcing a click action
+        state.started = true;
+        $("startOverlay").classList.add('hidden');
+        setPlaying(false);
+      }
+      if (!state.soundOn){
+        ensureAudio();
+        try{ await audioCtx.resume(); }catch(e){}
+      }
+      setSound(!state.soundOn);
+    });
+
+    $("btnNarration").addEventListener('click', () => {
+      setNarration(!state.narrationOn);
+      if (state.narrationOn && state.playing) maybeSpeakForTime();
+    });
+
+    $("btnCaptions").addEventListener('click', () => setCaptions(!state.captionsOn));
+
+    $("speedSelect").addEventListener('change', (e) => {
+      state.speed = parseFloat(e.target.value);
+    });
+
+    $("vol").addEventListener('input', (e) => {
+      const v = parseFloat(e.target.value);
+      setMasterVolume(v);
+    });
+
+    $("seek").addEventListener('input', () => {
+      state.seeking = true;
+      const v = parseFloat($("seek").value);
+      state.t = v * VIDEO_DURATION;
+      $("timeNow").textContent = formatTime(state.t);
+      if (state.captionsOn) $("caption").textContent = captionForTime(state.t);
+    });
+    $("seek").addEventListener('change', () => {
+      state.seeking = false;
+      hideQuiz();
+      jumpTo(state.t);
+    });
+
+    // Sport focus changes animation styling (ball look + chips)
+    $("sportSelect").addEventListener('change', (e) => {
+      state.sport = e.target.value;
+      // A gentle whoosh cue
+      if (state.soundOn){ ensureAudio(); playNoiseWhoosh(audioCtx.currentTime + 0.01, 0.2, 0.14); }
+    });
+
+    // Quiz buttons
+    document.querySelectorAll('.quizBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ans = btn.getAttribute('data-answer');
+        const feedback = $("quizFeedback");
+        const resumeBtn = $("btnQuizResume");
+
+        if (ans === 'b'){
+          feedback.className = 'mt-4 text-sm text-emerald-200';
+          feedback.innerHTML = '<span class="font-semibold">Correct.</span> Stop play, call for help, and give space for first aid. This prevents further injury and keeps everyone safe.';
+          state.quiz.answered = true;
+          resumeBtn.classList.remove('hidden');
+          if (state.soundOn){
+            ensureAudio();
+            playNoiseWhoosh(audioCtx.currentTime + 0.01, 0.22, 0.14);
+          }
+          cancelSpeech();
+          if (state.soundOn && state.narrationOn){
+            speak('Correct. Stop play, call for help, and give space for first aid.');
+          }
+        } else {
+          feedback.className = 'mt-4 text-sm text-rose-200';
+          feedback.innerHTML = '<span class="font-semibold">Not quite.</span> The safest first step is to stop play and call for first aid. Never crowd, argue, or give random medicine.';
+          resumeBtn.classList.remove('hidden');
+          if (state.soundOn){
+            ensureAudio();
+            playTone(180, audioCtx.currentTime + 0.01, 0.16, 'sawtooth', 0.06, sfxGain);
+          }
+          cancelSpeech();
+          if (state.soundOn && state.narrationOn){
+            speak('Not quite. The safest first step is to stop play and call for first aid.');
+          }
         }
+      });
+    });
 
-        function speak(text, onEndCallback) {
-            if (synth.speaking) {
-                synth.cancel();
-            }
+    $("btnQuizResume").addEventListener('click', () => {
+      hideQuiz();
+      setPlaying(true);
+      maybeSpeakForTime();
+    });
 
-            utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'en-US';
-            utterance.rate = 0.9; 
-            utterance.pitch = 1;
+    $("btnReplay").addEventListener('click', () => {
+      hideQuiz();
+      hideEnd();
+      state.quiz.answered = false;
+      state.spoken.clear();
+      state.firedEvents.clear();
+      cancelSpeech();
+      jumpTo(0);
+      setPlaying(true);
+    });
 
-            utterance.onend = function() {
-                if(isPlaying) {
-                    onEndCallback();
-                }
-            };
+    $("btnCloseEnd").addEventListener('click', () => {
+      hideEnd();
+    });
 
-            // Error handling
-            utterance.onerror = function(e) {
-                console.error('Speech synthesis error', e);
-                // Fallback timing if audio fails
-                setTimeout(onEndCallback, 3000); 
-            };
+    // Voice controls
+    $("voiceSelect").addEventListener('change', (e) => {
+      chosenVoiceURI = e.target.value;
+      if (state.soundOn && state.narrationOn) {
+        cancelSpeech();
+        speak('Voice selected. Narration will continue during playback.');
+      }
+    });
 
-            synth.speak(utterance);
-        }
+    $("btnRefreshVoices").addEventListener('click', () => {
+      loadVoices();
+      if (state.soundOn && state.narrationOn) speak('Voice list refreshed.');
+    });
 
-        function pauseVideo() {
-            if (synth.speaking && !synth.paused) {
-                synth.pause();
-                isPlaying = false;
-                btnPlay.style.display = 'inline-flex';
-                btnPause.style.display = 'none';
-            }
-        }
+    $("btnTestVoice").addEventListener('click', () => {
+      if (!state.soundOn) {
+        // Still allow speech in many browsers, but user asked for sound; encourage enabling.
+        speak('Test narration. If you do not hear this, turn on sound and check your device volume.');
+      } else {
+        speak('Test narration. Play safe, play fair, and respect everyone on the court.');
+      }
+    });
 
-        function resumeVideo() {
-            if (synth.paused) {
-                synth.resume();
-                isPlaying = true;
-            } else if (!isPlaying && currentStep < scriptData.length) {
-                playStep(currentStep);
-            }
-            btnPlay.style.display = 'none';
-            btnPause.style.display = 'inline-flex';
-        }
+    $("btnTestSfx").addEventListener('click', async () => {
+      ensureAudio();
+      try{ await audioCtx.resume(); }catch(e){}
+      setSound(true);
+      playWhistle();
+      playNoiseWhoosh(audioCtx.currentTime + 0.12, 0.22, 0.14);
+    });
 
-        function restartVideo() {
-            synth.cancel();
-            currentStep = 0;
-            playStep(0);
-            btnPlay.style.display = 'none';
-            btnPause.style.display = 'inline-flex';
-        }
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.code === 'Space'){
+        e.preventDefault();
+        if (!state.started) return;
+        if (state.quiz.active) return;
+        setPlaying(!state.playing);
+      }
+      if (e.code === 'KeyM'){
+        e.preventDefault();
+        setSound(!state.soundOn);
+      }
+      if (e.code === 'KeyC'){
+        e.preventDefault();
+        setCaptions(!state.captionsOn);
+      }
+      if (e.code === 'ArrowRight') jumpTo(state.t + 5);
+      if (e.code === 'ArrowLeft') jumpTo(state.t - 5);
+    });
 
-        // Toggle buttons visibility initially
-        btnPlay.style.display = 'none';
+    // Init
+    function init(){
+      buildChapters();
+      resizeCanvas();
 
-        // Initialize
-        init();
+      // Speech voices load can be async in some browsers.
+      if (window.speechSynthesis){
+        window.speechSynthesis.onvoiceschanged = () => loadVoices();
+        loadVoices();
+      } else {
+        $("voiceSelect").innerHTML = '<option value="">Speech Synthesis not supported</option>';
+        state.narrationOn = false;
+        $("btnNarration").textContent = 'Narration: Off';
+      }
 
-        // Progress Bar Animation
-        function updateProgress() {
-            if (isPlaying) {
-                // Calculate rough progress based on step index
-                const progress = ((currentStep) / scriptData.length) * 100;
-                progressBar.style.width = `${progress}%`;
-            }
-            requestAnimationFrame(updateProgress);
-        }
-        requestAnimationFrame(updateProgress);
+      // Initial UI state
+      setPlaying(false);
+      setSound(false);
+      setNarration(true);
+      setCaptions(true);
+      $("caption").textContent = 'Click Start to begin with sound (recommended).';
 
-    </script>
+      requestAnimationFrame(tick);
+    }
+
+    init();
+  </script>
 </body>
 </html>
