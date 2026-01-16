@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Safety & Etiquette - Linggo ng Kabataan</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a202c;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #video-container {
+            width: 90vw;
+            max-width: 1000px;
+            aspect-ratio: 16/9;
+            background-color: black;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 4px solid #4a5568;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Changed from center to allow custom spacing */
+            padding-top: 8%; /* Push content down slightly but keep space at bottom */
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            pointer-events: none;
+            background-size: 200% 200%;
+            animation: gradientMove 15s ease infinite;
+            padding-left: 4rem;
+            padding-right: 4rem;
+            text-align: center;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 20;
+        }
+
+        .slide-content {
+            transform: scale(0.95);
+            opacity: 0;
+            transition: transform 10s ease-out, opacity 1s ease-out;
+            max-width: 800px;
+        }
+
+        .slide.active .slide-content {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        .icon-large {
+            font-size: 5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(-5%); }
+            50% { transform: translateY(5%); }
+        }
+
+        .caption-box {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 15px 20px;
+            border-radius: 8px;
+            width: 85%;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            color: #fbbf24;
+            min-height: 5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        #controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn:hover {
+            background-color: #2563eb;
+        }
+        
+        .btn:disabled {
+            background-color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .btn-red {
+            background-color: #ef4444;
+        }
+        .btn-red:hover {
+            background-color: #dc2626;
+        }
+
+        #progress-bar-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: rgba(255,255,255,0.2);
+            z-index: 60;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: #fbbf24;
+            transition: width 0.1s linear;
+        }
+
+        /* Specific Slide Styles */
+        .bg-intro { background-image: linear-gradient(135deg, #111827 0%, #374151 100%); }
+        .bg-section { background-image: linear-gradient(135deg, #065f46 0%, #059669 100%); }
+        .bg-tip { background-image: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+        .bg-warning { background-image: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%); }
+        .bg-info { background-image: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%); }
+        .bg-outro { background-image: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%); }
+
+        .title-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .subtitle-text {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .credit-text {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        .point-list {
+            text-align: left;
+            font-size: 1.3rem;
+            list-style-type: none;
+            padding: 0;
+        }
+        .point-list li {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        .point-list li::before {
+            content: '✅';
+            margin-right: 15px;
+            font-size: 1rem;
+        }
+
+        /* Overlay for "Click to Start" */
+        #start-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .play-icon {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: transform 0.2s;
+        }
+        
+        .play-icon::after {
+            content: '';
+            width: 0; 
+            height: 0; 
+            border-top: 15px solid transparent;
+            border-bottom: 15px solid transparent;
+            border-left: 25px solid black;
+            margin-left: 5px;
+        }
+
+        #start-overlay:hover .play-icon {
+            transform: scale(1.1);
+        }
+
+        /* Animating elements */
+        .fade-in { animation: fadeIn 1s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+    </style>
+</head>
+<body>
+
+    <header class="mb-4 text-center">
+        <h1 class="text-2xl font-bold text-blue-300">Linggo ng Kabataan 2026</h1>
+        <p class="text-sm text-gray-400">Sports Committee Presentation</p>
+    </header>
+
+    <div id="video-container">
+        <!-- Start Overlay -->
+        <div id="start-overlay">
+            <div class="play-icon"></div>
+            <h2 class="text-2xl font-bold">Click to Start Video</h2>
+            <p class="mt-2 text-gray-300">Sound on 🔊 | Duration: ~4 mins</p>
+        </div>
+
+        <!-- Captions -->
+        <div class="caption-box" id="caption-text"></div>
+        
+        <!-- Progress Bar -->
+        <div id="progress-bar-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <!-- Slides -->
+        
+        <!-- SLIDE 0: Intro -->
+        <div class="slide bg-intro active" id="slide-0">
+            <div class="slide-content">
+                <div class="icon-large">🏆</div>
+                <h1 class="title-text text-yellow-400">Safety & Etiquette<br>in Sports</h1>
+                <p class="subtitle-text">Linggo ng Kabataan Celebration</p>
+                <p class="credit-text">By: Clark Kent P. Dalman - 11 Johnston</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 1: Context -->
+        <div class="slide bg-section" id="slide-1">
+            <div class="slide-content">
+                <div class="icon-large">📢</div>
+                <h2 class="title-text">Why are we here?</h2>
+                <p class="subtitle-text">To promote safe participation, discipline, respect, and sportsmanship.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Mental Prep [NEW] -->
+        <div class="slide bg-info" id="slide-2">
+            <div class="slide-content">
+                <div class="icon-large">🧠</div>
+                <h2 class="title-text">Mental Preparation</h2>
+                <ul class="point-list">
+                    <li>Clear your mind</li>
+                    <li>Focus on the game</li>
+                    <li>Visualize success</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Before the Game Title -->
+        <div class="slide bg-tip" id="slide-3">
+            <div class="slide-content">
+                <div class="icon-large">⏱️</div>
+                <h2 class="title-text">Before the Game</h2>
+                <p class="subtitle-text">Preparation is key to safety.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Before the Game - Warmup -->
+        <div class="slide bg-tip" id="slide-4">
+            <div class="slide-content">
+                <div class="icon-large">🤸</div>
+                <h2 class="title-text">Warm Up Correctly</h2>
+                <ul class="point-list">
+                    <li>Stretch (Legs, Arms, Back)</li>
+                    <li>Jog lightly</li>
+                    <li>Prevent sprains & cramps</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Before the Game - Gear -->
+        <div class="slide bg-tip" id="slide-5">
+            <div class="slide-content">
+                <div class="icon-large">👟</div>
+                <h2 class="title-text">Check Your Gear</h2>
+                <ul class="point-list">
+                    <li>Proper non-slip shoes</li>
+                    <li>Knee pads / supports</li>
+                    <li>Remove ALL jewelry</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Hydration [NEW] -->
+        <div class="slide bg-info" id="slide-6">
+            <div class="slide-content">
+                <div class="icon-large">💧</div>
+                <h2 class="title-text">Hydration & Fuel</h2>
+                <ul class="point-list">
+                    <li>Drink water before playing</li>
+                    <li>Eat a light meal</li>
+                    <li>Avoid sugary drinks</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: During the Game Title -->
+        <div class="slide bg-warning" id="slide-7">
+            <div class="slide-content">
+                <div class="icon-large">🏀</div>
+                <h2 class="title-text">During the Game</h2>
+                <p class="subtitle-text">Play hard, play fair.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: During the Game - Fair Play -->
+        <div class="slide bg-warning" id="slide-8">
+            <div class="slide-content">
+                <div class="icon-large">🤝</div>
+                <h2 class="title-text">Sportsmanship</h2>
+                <ul class="point-list">
+                    <li>Follow all rules</li>
+                    <li>Respect referee calls</li>
+                    <li>No trash talking</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: During the Game - Safety -->
+        <div class="slide bg-warning" id="slide-9">
+            <div class="slide-content">
+                <div class="icon-large">⚠️</div>
+                <h2 class="title-text">Stay Safe</h2>
+                <ul class="point-list">
+                    <li>Avoid dangerous fouls</li>
+                    <li>Watch walls & benches</li>
+                    <li>Keep hydrating</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Conflict Resolution [NEW] -->
+        <div class="slide bg-warning" id="slide-10">
+            <div class="slide-content">
+                <div class="icon-large">🕊️</div>
+                <h2 class="title-text">Conflict Resolution</h2>
+                <ul class="point-list">
+                    <li>Control your temper</li>
+                    <li>Do not retaliate</li>
+                    <li>Let officials handle fights</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: Emergency Protocol [NEW] -->
+        <div class="slide bg-warning" id="slide-11">
+            <div class="slide-content">
+                <div class="icon-large">🚑</div>
+                <h2 class="title-text">In Case of Injury</h2>
+                <ul class="point-list">
+                    <li>Stop the game immediately</li>
+                    <li>Do not crowd the injured</li>
+                    <li>Call the Medic/Health Worker</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: After the Game Title -->
+        <div class="slide bg-section" id="slide-12">
+            <div class="slide-content">
+                <div class="icon-large">🏁</div>
+                <h2 class="title-text">After the Game</h2>
+                <p class="subtitle-text">Winning isn't everything.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: After the Game - Respect -->
+        <div class="slide bg-section" id="slide-13">
+            <div class="slide-content">
+                <div class="icon-large">👋</div>
+                <h2 class="title-text">Show Respect</h2>
+                <ul class="point-list">
+                    <li>Shake hands (Win or Lose)</li>
+                    <li>Be humble in victory</li>
+                    <li>Be graceful in defeat</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: After the Game - Cleanup -->
+        <div class="slide bg-section" id="slide-14">
+            <div class="slide-content">
+                <div class="icon-large">🧹</div>
+                <h2 class="title-text">Clean Up</h2>
+                <p class="subtitle-text">Keep our barangay court clean. Pick up your trash.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 15: Spectator Etiquette [NEW] -->
+        <div class="slide bg-section" id="slide-15">
+            <div class="slide-content">
+                <div class="icon-large">👨‍👩‍👧‍👦</div>
+                <h2 class="title-text">Spectators</h2>
+                <ul class="point-list">
+                    <li>Cheer positively</li>
+                    <li>No jeering or insults</li>
+                    <li>Respect the officials</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 16: Conclusion -->
+        <div class="slide bg-outro" id="slide-16">
+            <div class="slide-content">
+                <div class="icon-large">🌟</div>
+                <h2 class="title-text">Let's Play!</h2>
+                <p class="subtitle-text">Enjoy the Linggo ng Kabataan Games.</p>
+                <p class="credit-text text-white mt-8">Project by: Clark Kent P. Dalman - 11 Johnston</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="controls">
+        <button id="btn-play" class="btn" disabled>
+            <span>▶️</span> Play
+        </button>
+        <button id="btn-pause" class="btn" disabled>
+            <span>⏸️</span> Pause
+        </button>
+        <button id="btn-restart" class="btn" disabled>
+            <span>🔄</span> Restart
+        </button>
+    </div>
+
+    <div class="mt-8 text-center text-gray-500 text-xs max-w-lg">
+        <p>Submitted to the SK Chairman. Deadline: January 16, 2026.</p>
+        <p>Note: This is a coded web-video presentation. Please ensure your device volume is up.</p>
+    </div>
+
+    <script>
+        // Narrative Script - Expanded for longer duration (~4-5 mins)
+        const scriptData = [
+            {
+                slideId: 'slide-0',
+                text: "Greetings, everyone! Welcome to the Linggo ng Kabataan Sports Celebration 2026. I am Clark Kent Dalman from 11 Johnston, appointed by the SK Chairman to represent the Sports Committee. Today, I will be presenting an important, comprehensive guide on safety precautions and proper sports etiquette that all players must observe.",
+                duration: 15000
+            },
+            {
+                slideId: 'slide-1',
+                text: "Sports bring our community together, but safety must always come first. Our goal for this video is to ensure that everyone enjoys the games while remaining safe. We are here to promote not just athleticism, but discipline, respect, and true sportsmanship throughout the tournament.",
+                duration: 15000
+            },
+            {
+                slideId: 'slide-2',
+                text: "Before we even step physically onto the court, we must prepare mentally. Sports require focus. Clear your mind of distractions before the game starts. Visualize your gameplay and maintain a calm attitude. A calm mind prevents rash decisions that often lead to unnecessary fouls or injuries. Remember, a focused player is a safe player.",
+                duration: 20000
+            },
+            {
+                slideId: 'slide-3',
+                text: "Let us discuss the physical preparations. What you do before the game is just as critical as how you play. A prepared athlete is a safe athlete.",
+                duration: 10000
+            },
+            {
+                slideId: 'slide-4',
+                text: "Rule number one: Always warm up correctly. Never jump into a high-intensity game with cold muscles. Spend at least 10 to 15 minutes stretching your legs, arms, and back. Do some light jogging. This routine increases blood flow and significantly reduces the risk of serious injuries like sprains, torn ligaments, or painful cramps.",
+                duration: 20000
+            },
+            {
+                slideId: 'slide-5',
+                text: "Next, check your gear carefully. Ensure you are wearing appropriate shoes with good grip to prevent slipping on the court. If your sport requires knee pads or mouthguards, use them; they are there for your protection. Also, strictly no jewelry is allowed. Please remove necklaces, earrings, watches, or rings before stepping onto the court to avoid accidental cuts or injuries.",
+                duration: 22000
+            },
+            {
+                slideId: 'slide-6',
+                text: "Hydration and nutrition are your body's fuel. Do not wait until the game starts to drink water. Begin hydrating hours before your match. Eat a light meal to maintain energy levels. Dehydration causes cramps, dizziness, and fatigue, which are dangerous in fast-paced games. Drink water, not sugary sodas, to stay at peak performance.",
+                duration: 22000
+            },
+            {
+                slideId: 'slide-7',
+                text: "Now, let's talk about the game itself. When the whistle blows, the competition begins. Emotions can run high, and the adrenaline kicks in. But remember: Play hard, but always play fair.",
+                duration: 12000
+            },
+            {
+                slideId: 'slide-8',
+                text: "Sportsmanship is the heart of our celebration. We must follow the rules of the game at all times. Respect the officials and referees. Their job is difficult, and their decisions are final. Even if you disagree with a call, maintain your composure. Do not argue or show aggression. Respect your opponents. Trash talking, taunting, or bullying has no place in our barangay league.",
+                duration: 25000
+            },
+            {
+                slideId: 'slide-9',
+                text: "Safety during the game is everyone's responsibility. Avoid unnecessary rough play or dangerous fouls that could hurt someone. Be aware of your surroundings—watch out for walls, benches, or slippery spots on the floor. And keep hydrating. Drink plenty of water during timeouts and breaks to prevent heat exhaustion.",
+                duration: 20000
+            },
+            {
+                slideId: 'slide-10',
+                text: "Conflict Resolution. In the heat of the game, adrenaline spikes and tempers may flare. This is normal, but violence is not. If you feel yourself getting angry, step away and take a deep breath. If an opponent plays dirty, do not retaliate. Let the referees handle it. Fighting leads to disqualification and ruins the fun for everyone.",
+                duration: 22000
+            },
+            {
+                slideId: 'slide-11',
+                text: "Emergency Protocols. Despite our best efforts, accidents can happen. If a player falls and stays down, do not crowd them. Give them space to breathe. Do not attempt to move an injured player, especially if it involves the head or back, as this could worsen the injury. Signal the standby medic or barangay health worker immediately. Safety is more important than the score.",
+                duration: 25000
+            },
+            {
+                slideId: 'slide-12',
+                text: "The game eventually ends, but your behavior leaves a lasting impression. Let's discuss proper etiquette after the final buzzer sounds.",
+                duration: 10000
+            },
+            {
+                slideId: 'slide-13',
+                text: "Regardless of the score, show respect. Walk over to the opposing team and shake their hands. If you won, be humble and congratulate them on a good fight. If you lost, accept defeat with grace and dignity. This camaraderie is the true spirit of Linggo ng Kabataan.",
+                duration: 18000
+            },
+            {
+                slideId: 'slide-14',
+                text: "We also respect our community spaces. Before you leave, help clean up the court. Pick up your empty water bottles, wrappers, and trash. Let's leave the venue clean for the next game and the next set of players.",
+                duration: 14000
+            },
+            {
+                slideId: 'slide-15',
+                text: "To our spectators, friends, and families: you are part of this event too. Your energy drives the players. Cheer loudly for your team, but never jeer or insult the opponents or referees. Set a positive example for the children watching. Let's make this environment safe and welcoming for players of all ages.",
+                duration: 20000
+            },
+            {
+                slideId: 'slide-16',
+                text: "Thank you for listening. Let us all work together to make this year's Linggo ng Kabataan a safe, fun, and memorable experience for everyone. Good luck to all the teams! This has been Clark Kent Dalman. Let the games begin!",
+                duration: 16000
+            }
+        ];
+
+        // State
+        let currentStep = 0;
+        let isPlaying = false;
+        let synth = window.speechSynthesis;
+        let utterance = null;
+        let timeouts = [];
+        let totalDuration = 0;
+        let startTime = 0;
+        let animationFrameId;
+
+        // Elements
+        const captionText = document.getElementById('caption-text');
+        const progressBar = document.getElementById('progress-bar');
+        const btnPlay = document.getElementById('btn-play');
+        const btnPause = document.getElementById('btn-pause');
+        const btnRestart = document.getElementById('btn-restart');
+        const startOverlay = document.getElementById('start-overlay');
+
+        // Setup
+        function init() {
+            // Calculate pseudo total duration
+            totalDuration = scriptData.reduce((acc, item) => acc + item.duration, 0);
+            
+            // Button listeners
+            btnPlay.addEventListener('click', resumeVideo);
+            btnPause.addEventListener('click', pauseVideo);
+            btnRestart.addEventListener('click', restartVideo);
+            startOverlay.addEventListener('click', startVideo);
+        }
+
+        function startVideo() {
+            startOverlay.style.display = 'none';
+            btnPlay.disabled = false;
+            btnPause.disabled = false;
+            btnRestart.disabled = false;
+            playStep(0);
+        }
+
+        function playStep(index) {
+            if (index >= scriptData.length) {
+                isPlaying = false;
+                captionText.textContent = "End of Presentation";
+                return;
+            }
+
+            currentStep = index;
+            isPlaying = true;
+            
+            // Update Visuals
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            const currentSlide = document.getElementById(scriptData[index].slideId);
+            if(currentSlide) currentSlide.classList.add('active');
+
+            // Update Caption
+            captionText.textContent = scriptData[index].text;
+
+            // Audio
+            speak(scriptData[index].text, () => {
+                // On End of speech
+                playStep(index + 1);
+            });
+        }
+
+        function speak(text, onEndCallback) {
+            if (synth.speaking) {
+                synth.cancel();
+            }
+
+            utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9; 
+            utterance.pitch = 1;
+
+            utterance.onend = function() {
+                if(isPlaying) {
+                    onEndCallback();
+                }
+            };
+
+            // Error handling
+            utterance.onerror = function(e) {
+                console.error('Speech synthesis error', e);
+                // Fallback timing if audio fails
+                setTimeout(onEndCallback, 3000); 
+            };
+
+            synth.speak(utterance);
+        }
+
+        function pauseVideo() {
+            if (synth.speaking && !synth.paused) {
+                synth.pause();
+                isPlaying = false;
+                btnPlay.style.display = 'inline-flex';
+                btnPause.style.display = 'none';
+            }
+        }
+
+        function resumeVideo() {
+            if (synth.paused) {
+                synth.resume();
+                isPlaying = true;
+            } else if (!isPlaying && currentStep < scriptData.length) {
+                playStep(currentStep);
+            }
+            btnPlay.style.display = 'none';
+            btnPause.style.display = 'inline-flex';
+        }
+
+        function restartVideo() {
+            synth.cancel();
+            currentStep = 0;
+            playStep(0);
+            btnPlay.style.display = 'none';
+            btnPause.style.display = 'inline-flex';
+        }
+
+        // Toggle buttons visibility initially
+        btnPlay.style.display = 'none';
+
+        // Initialize
+        init();
+
+        // Progress Bar Animation
+        function updateProgress() {
+            if (isPlaying) {
+                // Calculate rough progress based on step index
+                const progress = ((currentStep) / scriptData.length) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            requestAnimationFrame(updateProgress);
+        }
+        requestAnimationFrame(updateProgress);
+
+    </script>
+</body>
+</html>
